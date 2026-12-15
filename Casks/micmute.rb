@@ -2,8 +2,7 @@ cask "micmute" do
   version "2.0.0-beta.16"
   sha256 "82203f5a351f8f9c8e072daff421ca530bfef32d821b757a19655ea88e0249bc"
 
-  url "https://github.com/SaifAqqad/MicMute/releases/download/v#{version}/micmute-#{version}-osx-universal.zip",
-      verified: "github.com/SaifAqqad/MicMute/"
+  url "https://github.com/SaifAqqad/MicMute/releases/download/v#{version}/micmute-#{version}-osx-universal.zip"
   name "MicMute"
   desc "Microphone mute control with hotkeys, push-to-talk, OSD and an overlay"
   homepage "https://micmute.app/"
