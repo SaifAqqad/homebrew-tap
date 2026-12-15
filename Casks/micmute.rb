@@ -13,7 +13,7 @@ cask "micmute" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "MicMute.app"
   binary "#{appdir}/MicMute.app/Contents/MacOS/MicMute", target: "micmute"

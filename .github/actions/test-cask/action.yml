@@ -13,6 +13,8 @@ runs:
         mkdir -p "$(dirname "$tap")"
         rm -rf "$tap"
         ln -s "$GITHUB_WORKSPACE" "$tap"
+        # Homebrew ignores casks from other taps until they're trusted.
+        brew trust --cask saifaqqad/tap/micmute
 
         brew style saifaqqad/tap
         brew audit --cask --online saifaqqad/tap/micmute
