@@ -5,6 +5,8 @@ runs:
   steps:
     - shell: bash
       env:
+        # The workflow's own token: the audit's GitHub API calls hit the anonymous rate limit without one.
+        HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         HOMEBREW_NO_AUTO_UPDATE: 1
         HOMEBREW_NO_INSTALL_CLEANUP: 1
       run: |
