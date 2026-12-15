@@ -1,0 +1,26 @@
+name: Test the cask
+description: Lints, audits and installs the cask from this checkout, then removes it again.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        HOMEBREW_NO_AUTO_UPDATE: 1
+        HOMEBREW_NO_INSTALL_CLEANUP: 1
+      run: |
+        # Point the tap at this checkout, so brew sees uncommitted changes too.
+        tap="$(brew --repository)/Library/Taps/saifaqqad/homebrew-tap"
+        mkdir -p "$(dirname "$tap")"
+        rm -rf "$tap"
+        ln -s "$GITHUB_WORKSPACE" "$tap"
+
+        brew style saifaqqad/tap
+        brew audit --cask --online saifaqqad/tap/micmute
+        brew install --cask saifaqqad/tap/micmute
+
+        version=$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/micmute.rb)
+        output=$(micmute --version)
+        echo "$output"
+        [ "$output" = "MicMute $version" ]
+
+        brew uninstall --cask --zap saifaqqad/tap/micmute
