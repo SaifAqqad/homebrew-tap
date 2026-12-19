@@ -1,6 +1,6 @@
 cask "micmute" do
-  version "2.0.0-beta.19"
-  sha256 "6a4c7a0e1851ae75593d6bae6bf670f914b1f85a94666b50e31519e91bdb412e"
+  version "2.0.1"
+  sha256 "5af86e446f43ac31076062a5800f38b040eedc4d3d4190bca0f67f6f9c02c8a2"
 
   url "https://github.com/SaifAqqad/MicMute/releases/download/v#{version}/micmute-#{version}-osx-universal.zip"
   name "MicMute"
